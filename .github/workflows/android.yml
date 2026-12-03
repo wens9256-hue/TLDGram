@@ -19,6 +19,7 @@ jobs:
         run: |
           sed -i "s/buildConfigField 'int', 'APP_ID'.*/buildConfigField 'int', 'APP_ID', '32912309'/g" TMessagesProj/build.gradle
           sed -i "s/buildConfigField 'String', 'APP_HASH'.*/buildConfigField 'String', 'APP_HASH', '\"da94a965d3ccc621b27c00c164d4b9d9\"'/g" TMessagesProj/build.gradle
+          sed -i "s/resValue 'string', 'MAPS_V2_API'.*/resValue 'string', 'MAPS_V2_API', '\"\"'/g" TMessagesProj/build.gradle
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -37,3 +38,4 @@ jobs:
         with:
           name: TLDGram-APK
           path: TMessagesProj/build/outputs/apk/**/*.apk
+
