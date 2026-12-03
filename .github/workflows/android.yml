@@ -15,6 +15,11 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
       - name: Patch keys into build.gradle
         run: |
           sed -i "s/buildConfigField 'int', 'APP_ID'.*/buildConfigField 'int', 'APP_ID', '32912309'/g" TMessagesProj/build.gradle
@@ -38,3 +43,4 @@ jobs:
         with:
           name: TLDGram-APK
           path: TMessagesProj/build/outputs/apk/**/*.apk
+
