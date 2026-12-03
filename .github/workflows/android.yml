@@ -15,12 +15,10 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Create local.properties
+      - name: Patch keys into build.gradle
         run: |
-          echo "APP_ID=32912309" >> local.properties
-          echo "APP_HASH=da94a965d3ccc621b27c00c164d4b9d9" >> local.properties
-          echo "TELEGRAM_APP_ID=32912309" >> local.properties
-          echo "TELEGRAM_APP_HASH=da94a965d3ccc621b27c00c164d4b9d9" >> local.properties
+          sed -i "s/buildConfigField 'int', 'APP_ID'.*/buildConfigField 'int', 'APP_ID', '32912309'/g" TMessagesProj/build.gradle
+          sed -i "s/buildConfigField 'String', 'APP_HASH'.*/buildConfigField 'String', 'APP_HASH', '\"da94a965d3ccc621b27c00c164d4b9d9\"'/g" TMessagesProj/build.gradle
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
