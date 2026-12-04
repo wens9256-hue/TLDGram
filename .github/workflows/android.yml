@@ -28,12 +28,9 @@ jobs:
 
       - name: Brand app as CC-TLDGRAM
         run: |
-          if [ -f my_icon.png ]; then
-            for dir in TMessagesProj/src/main/res/mipmap-*; do
-              [ -f "$dir/ic_launcher.png" ] && cp my_icon.png "$dir/ic_launcher.png"
-              [ -f "$dir/ic_launcher_round.png" ] && cp my_icon.png "$dir/ic_launcher_round.png"
-            done
-            rm -rf TMessagesProj/src/main/res/mipmap-anydpi-v26
+          ICON_FILE=$(ls my_icon.* 2>/dev/null | head -n 1)
+          if [ -n "$ICON_FILE" ]; then
+            find TMessagesProj/src/main/res -type f \( -name "ic_launcher*.png" -o -name "ic_launcher*.webp" \) -exec cp "$ICON_FILE" {} +
           fi
           find TMessagesProj/src/main/res/values* -name "strings.xml" -exec sed -i 's/>TLDGram</>CC-TLDGRAM</g; s/>exteraGram</>CC-TLDGRAM</g; s/>Telegram</>CC-TLDGRAM</g' {} +
           sed -i 's/applicationId "com.exteragram.messenger"/applicationId "com.cc.tldgram"/g' TMessagesProj/build.gradle
