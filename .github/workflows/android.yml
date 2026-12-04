@@ -26,10 +26,22 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Brand app as CC-TLDGRAM
+        run: |
+          if [ -f my_icon.png ]; then
+            for dir in TMessagesProj/src/main/res/mipmap-*; do
+              [ -f "$dir/ic_launcher.png" ] && cp my_icon.png "$dir/ic_launcher.png"
+              [ -f "$dir/ic_launcher_round.png" ] && cp my_icon.png "$dir/ic_launcher_round.png"
+            done
+            rm -rf TMessagesProj/src/main/res/mipmap-anydpi-v26
+          fi
+          find TMessagesProj/src/main/res/values* -name "strings.xml" -exec sed -i 's/>TLDGram</>CC-TLDGRAM</g; s/>exteraGram</>CC-TLDGRAM</g; s/>Telegram</>CC-TLDGRAM</g' {} +
+          sed -i 's/applicationId "com.exteragram.messenger"/applicationId "com.cc.tldgram"/g' TMessagesProj/build.gradle
+
       - name: Generate exteraGram.jks keystore
         run: |
           mkdir -p TMessagesProj/config
-          keytool -genkey -v -keystore TMessagesProj/config/exteraGram.jks -storepass android -alias exteraGram -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=TLDGram,O=TLDGram,C=US"
+          keytool -genkey -v -keystore TMessagesProj/config/exteraGram.jks -storepass android -alias exteraGram -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=CC-TLDGRAM,O=CC-TLDGRAM,C=US"
 
       - name: Patch keys and signing in build.gradle
         run: |
@@ -49,5 +61,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TLDGram-APK
+          name: CC-TLDGRAM-APK
           path: TMessagesProj/build/outputs/apk/**/*.apk
