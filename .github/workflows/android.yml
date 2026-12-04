@@ -26,17 +26,19 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Generate debug keystore
+      - name: Generate exteraGram.jks keystore
         run: |
-          keytool -genkey -v -keystore TMessagesProj/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          cp TMessagesProj/debug.keystore debug.keystore
-          mkdir -p ~/.android && cp TMessagesProj/debug.keystore ~/.android/debug.keystore
+          mkdir -p TMessagesProj/config
+          keytool -genkey -v -keystore TMessagesProj/config/exteraGram.jks -storepass android -alias exteraGram -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=TLDGram,O=TLDGram,C=US"
 
-      - name: Patch keys into build.gradle
+      - name: Patch keys and signing in build.gradle
         run: |
           sed -i "s/buildConfigField 'int', 'APP_ID'.*/buildConfigField 'int', 'APP_ID', '32912309'/g" TMessagesProj/build.gradle
           sed -i "s/buildConfigField 'String', 'APP_HASH'.*/buildConfigField 'String', 'APP_HASH', '\"da94a965d3ccc621b27c00c164d4b9d9\"'/g" TMessagesProj/build.gradle
           sed -i "s/resValue 'string', 'MAPS_V2_API'.*/resValue 'string', 'MAPS_V2_API', '\"\"'/g" TMessagesProj/build.gradle
+          sed -i "s/storePassword.*/storePassword 'android'/g" TMessagesProj/build.gradle
+          sed -i "s/keyAlias.*/keyAlias 'exteraGram'/g" TMessagesProj/build.gradle
+          sed -i "s/keyPassword.*/keyPassword 'android'/g" TMessagesProj/build.gradle
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
